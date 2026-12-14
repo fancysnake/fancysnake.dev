@@ -42,8 +42,8 @@ type Repo = {
   category: (typeof categories)[number];
   blurb: string;
   language: string;
-  /** Second link next to the repo — docs site, live instance, whatever fits. */
-  site?: { label: string; href: string };
+  /** Links next to the repo — docs site, live instance, whatever fits. */
+  links?: { label: string; href: string }[];
   /** Path under `public/logos/`. */
   logo?: string;
   /** Bar colour — any CSS colour, usually the project's docs theme. */
@@ -56,7 +56,7 @@ const sources: Repo[] = [
     category: 'Apps',
     blurb: 'Event management website for conventions and tabletop games. Co-authored.',
     language: 'Python',
-    site: { label: 'zagrajmy.net', href: 'https://zagrajmy.net' },
+    links: [{ label: 'zagrajmy.net', href: 'https://zagrajmy.net' }],
     logo: '/logos/ludamus.svg',
     color: '#f85a3c',
   },
@@ -65,7 +65,7 @@ const sources: Repo[] = [
     category: 'AI',
     blurb: 'Coding agent overseer — rituals that keep an LLM on rails.',
     language: 'Python',
-    site: { label: 'Docs', href: 'https://vekna.fancysnake.dev' },
+    links: [{ label: 'Docs', href: 'https://vekna.fancysnake.dev' }],
     logo: '/logos/vekna.png',
     color: '#3b4a2a',
   },
@@ -75,7 +75,7 @@ const sources: Repo[] = [
     blurb: 'Framework-agnostic clean architecture for Python projects.',
     language: 'Python',
     logo: '/logos/glimpse.png',
-    site: { label: 'Docs', href: 'https://glimpse.fancysnake.dev' },
+    links: [{ label: 'Docs', href: 'https://glimpse.fancysnake.dev' }],
     color: '#7e56c2',
   },
   {
@@ -83,7 +83,7 @@ const sources: Repo[] = [
     category: 'Quality',
     blurb: 'Spider-sense for refactoring.',
     language: 'Python',
-    site: { label: 'Docs', href: 'https://tingle.fancysnake.dev' },
+    links: [{ label: 'Docs', href: 'https://tingle.fancysnake.dev' }],
     logo: '/logos/tingle.png',
     color: '#c62828',
   },
@@ -92,7 +92,7 @@ const sources: Repo[] = [
     category: 'Apps',
     blurb: 'Static songbook for singing meetups — search lyrics, flip on chords, sing along.',
     language: 'Astro',
-    site: { label: 'Docs', href: 'https://cantare.fancysnake.dev' },
+    links: [{ label: 'Docs', href: 'https://cantare.fancysnake.dev' }],
     logo: '/logos/cantare.png',
     color: '#ffec3d',
   },
@@ -101,7 +101,7 @@ const sources: Repo[] = [
     category: 'AI',
     blurb: 'My collection of vekna rituals and Claude skills.',
     language: 'vekna + Claude Code skills',
-    site: { label: 'Docs', href: 'https://cabinet.fancysnake.dev' },
+    links: [{ label: 'Docs', href: 'https://cabinet.fancysnake.dev' }],
     logo: '/logos/cabinet.png',
     color: '#311b92',
   },
@@ -110,7 +110,7 @@ const sources: Repo[] = [
     category: 'Apps',
     blurb: 'A structured inbox for your GitHub work.',
     language: 'Astro',
-    site: { label: 'Docs', href: 'https://landschaft.fancysnake.dev' },
+    links: [{ label: 'Docs', href: 'https://landschaft.fancysnake.dev' }],
     logo: '/logos/landschaft.png',
     color: '#1f5c3a',
   },
@@ -119,9 +119,21 @@ const sources: Repo[] = [
     category: 'Apps',
     blurb: 'Self-hosted home base for multi-format creators — every piece at its own address.',
     language: 'Python',
-    site: { label: 'Docs', href: 'https://lapidarium.fancysnake.dev' },
+    links: [{ label: 'Docs', href: 'https://lapidarium.fancysnake.dev' }],
     logo: '/logos/lapidarium.png',
     color: '#00b8d4',
+  },
+  {
+    name: 'zagrajmy/technologia',
+    category: 'Apps',
+    blurb: 'Tech tree manager in the browser — spells, skills, anything where one thing unlocks the next.',
+    language: 'TypeScript',
+    links: [
+      { label: 'tech.radekmg.pl', href: 'https://tech.radekmg.pl' },
+      { label: 'Docs', href: 'https://technologia.fancysnake.dev' },
+    ],
+    logo: '/logos/technologia.png',
+    color: '#6b4423',
   },
 ];
 

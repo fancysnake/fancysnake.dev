@@ -55,7 +55,7 @@ const articles = await fetchArticles();
                     <p>{repo.blurb}</p>
                     <p class="repo-links">
                       <a href={repo.href}>Repo</a>
-                      {repo.site && <a href={repo.site.href}>{repo.site.label}</a>}
+                      {repo.links?.map((link) => <a href={link.href}>{link.label}</a>)}
                       <span class="lang">{repo.language}</span>
                     </p>
                   </li>
